@@ -26,7 +26,7 @@ subprojects {
         mavenCentral()
         mavenLocal()
         maven {
-            url 'https://nexus.jmix.io/repository/public'
+            url 'https://global.repo.jmix.io/repository/public'
         }
     }
 
