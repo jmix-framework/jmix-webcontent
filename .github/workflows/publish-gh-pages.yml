@@ -34,6 +34,12 @@ jobs:
           ref: gh-pages
           path: repo
 
+      # The init script comes from the workflow's own commit, since an older tag does not carry it.
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+          sparse-checkout: .github
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -45,7 +51,7 @@ jobs:
         working-directory: src
         run: |
           ./gradlew publishAllPublicationsToGhPagesRepository \
-            --init-script "$GITHUB_WORKSPACE/src/.github/gh-pages-repo.init.gradle" \
+            --init-script "$GITHUB_WORKSPACE/tools/.github/gh-pages-repo.init.gradle" \
             -PpublishVersion="$TAG" -PghPagesRepoDir="$GITHUB_WORKSPACE/repo" --no-daemon
 
       - name: Commit and push
