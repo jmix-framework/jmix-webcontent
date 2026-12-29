@@ -50,13 +50,12 @@ subprojects {
     afterEvaluate {
         publishing {
             repositories {
+                // The Maven repository served by GitHub Pages: publishing writes into a working copy of the
+                // gh-pages branch, which the release workflow then commits. Override the directory with
+                // -PghPagesRepoDir=... to publish into a checkout elsewhere.
                 maven {
-                    url = 'https://myrepo/releases/'
-                    credentials {
-                        username rootProject.hasProperty('uploadUser') ? rootProject['uploadUser'] : 'admin'
-                        password rootProject.hasProperty('uploadPassword') ? rootProject['uploadPassword'] : 'admin'
-                    }
-                    allowInsecureProtocol = true
+                    name = 'ghPages'
+                    url = rootProject.file(rootProject.findProperty('ghPagesRepoDir') ?: 'build/gh-pages-repo')
                 }
             }
             publications {

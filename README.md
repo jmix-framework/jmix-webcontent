@@ -4,6 +4,26 @@ Allows to use content stored in database and editable from the admin area
 
 # Installation
 
+## From the GitHub Pages Maven repository
+
+```groovy
+repositories {
+    maven {
+        url = 'https://jmix-framework.github.io/jmix-webcontent/'
+        content {
+            includeGroup 'io.jmix.webcontent'
+        }
+    }
+}
+
+dependencies {
+    implementation 'io.jmix.webcontent:webcontent-starter:0.1.0'
+}
+```
+
+Every pushed tag is published there by `.github/workflows/publish-gh-pages.yml`; the tag is the version. The
+artifacts are built against Jmix 3.0 and also run on Jmix 3.1.
+
 ## From JitPack (no local build)
 
 Add the JitPack repository and depend on a released tag:
@@ -43,6 +63,16 @@ io.jmix.webcontent:webcontent-starter:0.1.0
 ```
 
 ## Releasing
+
+Keep `version` in `build.gradle` equal to the tag, then push the tag: the workflow publishes it to the GitHub Pages
+repository (it can also be run by hand for an existing tag, from the Actions tab). To publish locally into a
+checkout of the `gh-pages` branch instead:
+
+```
+./gradlew publishAllPublicationsToGhPagesRepository -PghPagesRepoDir=/path/to/gh-pages-checkout
+```
+
+For JitPack:
 
 `jitpack.yml` pins JDK 21 (the add-on targets Java 21) and publishes under JitPack's own group via
 `-PpublishGroup`, so the starter's POM reference to the `webcontent` module resolves from the JitPack

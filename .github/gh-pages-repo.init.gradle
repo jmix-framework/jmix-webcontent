@@ -1,0 +1,17 @@
+// Adds the GitHub Pages Maven repository ("ghPages") to every module's publishing, for building a tag whose own
+// build script does not declare it yet. Used by .github/workflows/publish-gh-pages.yml. projectsEvaluated runs
+// after the build's own afterEvaluate blocks, so a build that already declares ghPages keeps its own.
+gradle.projectsEvaluated {
+    allprojects {
+        plugins.withId('maven-publish') {
+            publishing.repositories {
+                if (findByName('ghPages') == null) {
+                    maven {
+                        name = 'ghPages'
+                        url = rootProject.file(rootProject.findProperty('ghPagesRepoDir') ?: 'build/gh-pages-repo')
+                    }
+                }
+            }
+        }
+    }
+}
