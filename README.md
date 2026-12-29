@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.jmix.webcontent:webcontent-starter:0.1.0'
+    implementation 'io.jmix.webcontent:webcontent-starter:0.2.0'
 }
 ```
 
@@ -41,7 +41,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.jmix-framework.jmix-webcontent:webcontent-starter:0.1.0'
+    implementation 'com.github.jmix-framework.jmix-webcontent:webcontent-starter:0.2.0'
 }
 ```
 
@@ -59,7 +59,7 @@ git tag. Releases are tagged in this repository; `0.1.0` is the first with Markd
 3. Select Install Manually from Jmix Addon Manager and insert addon's artifactId 
 
 ```
-io.jmix.webcontent:webcontent-starter:0.1.0
+io.jmix.webcontent:webcontent-starter:0.2.0
 ```
 
 ## Releasing
@@ -107,7 +107,10 @@ Items created before the type column existed are migrated to `HTML`.
 
 ## Code
 
-By default web content is taken by user selected locale fallbacking to 'en'.
+By default web content is taken by user selected locale fallbacking to 'en'. When both rows exist, the one in
+the requested language comes first, so read a single result with `maxResults(1)`; `findBySlug` does. Pass the
+language explicitly with `queryBySlug(slug, unconstrained, lang)` when the authentication's locale is not the
+display language — an anonymous visitor's, for example.
 Consider you have div on view with id "instructions" and web content with
 the same slug field value:
 
